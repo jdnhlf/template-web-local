@@ -1,11 +1,12 @@
 import { Counter } from "@/components/counter";
+import { appName } from "@/lib/app-name";
 
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-16">
       <header className="flex flex-col gap-3">
         <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
-          template-web-local
+          {appName()}
         </p>
         <h1 className="text-4xl font-semibold tracking-tight">
           A Next.js starter with browser-only storage
