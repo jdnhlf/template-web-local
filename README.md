@@ -22,6 +22,8 @@ A small Next.js starter with no backend: app router, TypeScript, Tailwind, and a
 
 Use `pnpm build` for a production build and `pnpm lint` for ESLint. Node and pnpm versions are pinned by `.node-version` and the `packageManager` field.
 
+Tests are `pnpm test:unit` for Vitest and `pnpm test:e2e` for Playwright, which needs `pnpm build` first because it starts the production server.
+
 ## How the counter persists
 
 The count is stored under the `counter` key in IndexedDB. The component renders a loading state on the server and during the first client render, then loads the stored value in `useEffect`; the server HTML and the first client render therefore agree and hydration does not mismatch. If IndexedDB is unavailable, for example in some private or embedded browsers, storage falls back to an in-memory map for the life of the page and the UI says so. Nothing is sent to a server, so clearing site data deletes the count; Export JSON is the only backup.
@@ -32,4 +34,4 @@ The app ships a web app manifest at `/manifest.webmanifest` and a service worker
 
 ## Deployment model
 
-Every push to `main`, and any manual run of the Deploy workflow, links the Vercel project named `jdnhlf-<repo name>`, pulls the production environment, builds with `vercel build --prod` and ships with `vercel deploy --prebuilt --prod`. The only secret is `VERCEL_TOKEN`; set its repository access to all repositories. The deploy step hides `.git` for the duration of the upload because Hobby deployments carrying a commit author other than the account owner are blocked with `TEAM_ACCESS_REQUIRED`. Whether a project created by the first `vercel link` picks the Next.js framework preset has not been verified, so check the project settings if the first deploy fails. The app name comes from `NEXT_PUBLIC_APP_NAME`, which the build step sets from the repository name.
+A test job runs the Vitest unit suite with `pnpm test:unit` and a chromium-only Playwright suite against a production build, and it gates the deploy. Every push to `main`, and any manual run of the Deploy workflow, links the Vercel project named `jdnhlf-<repo name>`, pulls the production environment, builds with `vercel build --prod` and ships with `vercel deploy --prebuilt --prod`. The only secret is `VERCEL_TOKEN`; set its repository access to all repositories. The deploy step hides `.git` for the duration of the upload because Hobby deployments carrying a commit author other than the account owner are blocked with `TEAM_ACCESS_REQUIRED`. Whether a project created by the first `vercel link` picks the Next.js framework preset has not been verified, so check the project settings if the first deploy fails. The app name comes from `NEXT_PUBLIC_APP_NAME`, which the build step sets from the repository name.
