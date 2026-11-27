@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
+import { appName } from "@/lib/app-name";
 
 export default function manifest(): MetadataRoute.Manifest {
+  const name = appName();
+
   return {
-    name: "template-web-local",
-    short_name: "template-web-local",
+    name,
+    short_name: name,
     description:
       "A small Next.js starter with no backend: app router, TypeScript, Tailwind, and a counter that persists to the browser's IndexedDB.",
     start_url: "/",
