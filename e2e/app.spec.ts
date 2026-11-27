@@ -27,6 +27,7 @@ test("keeps the count after reload", async ({ page }) => {
   await addOne(page, 2);
   const count = storedCount(page);
   await expect(count).toHaveText("2");
+  await expect(page.getByRole("status")).toHaveText("Saved");
 
   await page.reload();
   await expect(count).toHaveText("2");

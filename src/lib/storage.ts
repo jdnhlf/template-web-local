@@ -21,6 +21,7 @@ const memoryBackend: Backend = {
 };
 
 let backendPromise: Promise<Backend> | null = null;
+let writeQueue: Promise<void> = Promise.resolve();
 
 function resolveBackend(): Promise<Backend> {
   if (typeof window === "undefined" || typeof indexedDB === "undefined") {
@@ -56,12 +57,16 @@ export const storage = {
     }
   },
 
-  async save<T>(key: string, value: T): Promise<void> {
-    try {
-      await (await resolveBackend()).set(key, value);
-    } catch {
-      return;
-    }
+  save<T>(key: string, value: T): Promise<void> {
+    writeQueue = writeQueue.then(async () => {
+      try {
+        await (await resolveBackend()).set(key, value);
+      } catch {
+        return;
+      }
+    });
+
+    return writeQueue;
   },
 
   async mode(): Promise<StorageMode> {

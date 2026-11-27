@@ -10,6 +10,7 @@ const FILE_NAME = "template-web-local-counter.json";
 export function Counter() {
   const [count, setCount] = useState<number | null>(null);
   const [mode, setMode] = useState<StorageMode | null>(null);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [message, setMessage] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -29,18 +30,20 @@ export function Counter() {
     };
   }, []);
 
-  function update(next: number) {
+  async function update(next: number) {
     setCount(next);
-    void storage.save(KEY, next);
+    setStatus("saving");
+    await storage.save(KEY, next);
+    setStatus("saved");
   }
 
   function increment() {
     if (count === null) return;
-    update(count + 1);
+    void update(count + 1);
   }
 
   function reset() {
-    update(DEFAULT_COUNT);
+    void update(DEFAULT_COUNT);
     setMessage(null);
   }
 
@@ -75,7 +78,7 @@ export function Counter() {
         return;
       }
 
-      update(value);
+      void update(value);
       setMessage("Loaded the counter from the file.");
     } catch {
       setMessage("That file is not valid JSON.");
@@ -107,6 +110,13 @@ export function Counter() {
               : "Memory only"}
         </span>
       </div>
+
+      <p
+        className="mt-2 h-4 text-xs text-zinc-500 dark:text-zinc-400"
+        role="status"
+      >
+        {status === "saving" ? "Saving..." : status === "saved" ? "Saved" : ""}
+      </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
         <button
