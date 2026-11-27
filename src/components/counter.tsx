@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getStorageMode, load, save, type StorageMode } from "@/lib/storage";
+import { storage, type StorageMode } from "@/lib/storage";
 
 const KEY = "counter";
 const DEFAULT_COUNT = 0;
@@ -16,7 +16,7 @@ export function Counter() {
   useEffect(() => {
     let active = true;
 
-    void Promise.all([load(KEY, DEFAULT_COUNT), getStorageMode()]).then(
+    void Promise.all([storage.load(KEY, DEFAULT_COUNT), storage.mode()]).then(
       ([stored, storageMode]) => {
         if (!active) return;
         setCount(stored);
@@ -31,7 +31,7 @@ export function Counter() {
 
   function update(next: number) {
     setCount(next);
-    void save(KEY, next);
+    void storage.save(KEY, next);
   }
 
   function increment() {
@@ -155,7 +155,10 @@ export function Counter() {
       </div>
 
       {message ? (
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400" role="status">
+        <p
+          className="mt-4 text-sm text-zinc-600 dark:text-zinc-400"
+          role="status"
+        >
           {message}
         </p>
       ) : null}

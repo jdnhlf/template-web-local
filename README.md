@@ -22,7 +22,7 @@ A small Next.js starter with no backend: app router, TypeScript, Tailwind, and a
 
 Use `pnpm build` for a production build and `pnpm lint` for ESLint. Node and pnpm versions are pinned by `.node-version` and the `packageManager` field.
 
-Tests are `pnpm test:unit` for Vitest and `pnpm test:e2e` for Playwright, which needs `pnpm build` first because it starts the production server.
+Tests are `pnpm test:unit` for Vitest and `pnpm test:e2e` for Playwright, which needs `pnpm build` first because it starts the production server. Run `pnpm format` after edits; `pnpm format:check` runs in CI and Prettier also sorts Tailwind classes.
 
 ## How the counter persists
 

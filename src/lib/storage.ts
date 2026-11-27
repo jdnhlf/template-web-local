@@ -46,23 +46,25 @@ function resolveBackend(): Promise<Backend> {
   return backendPromise;
 }
 
-export async function getStorageMode(): Promise<StorageMode> {
-  return (await resolveBackend()).mode;
-}
+export const storage = {
+  async load<T>(key: string, fallback: T): Promise<T> {
+    try {
+      const value = await (await resolveBackend()).get<T>(key);
+      return value === undefined ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  },
 
-export async function load<T>(key: string, fallback: T): Promise<T> {
-  try {
-    const value = await (await resolveBackend()).get<T>(key);
-    return value === undefined ? fallback : value;
-  } catch {
-    return fallback;
-  }
-}
+  async save<T>(key: string, value: T): Promise<void> {
+    try {
+      await (await resolveBackend()).set(key, value);
+    } catch {
+      return;
+    }
+  },
 
-export async function save<T>(key: string, value: T): Promise<void> {
-  try {
-    await (await resolveBackend()).set(key, value);
-  } catch {
-    return;
-  }
-}
+  async mode(): Promise<StorageMode> {
+    return (await resolveBackend()).mode;
+  },
+};

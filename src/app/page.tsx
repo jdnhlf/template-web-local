@@ -25,9 +25,9 @@ export default function Home() {
           Where the data lives
         </h2>
         <p className="mt-2">
-          Everything you store here lives in this browser only. It is not
-          synced to any server or device, and it disappears if you clear site
-          data. Use Export JSON for a backup and Import JSON to load it back.
+          Everything you store here lives in this browser only. It is not synced
+          to any server or device, and it disappears if you clear site data. Use
+          Export JSON for a backup and Import JSON to load it back.
         </p>
       </section>
     </main>
