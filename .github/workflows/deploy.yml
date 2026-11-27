@@ -63,6 +63,7 @@ jobs:
 
           : "${VERCEL_TOKEN:?Add the VERCEL_TOKEN organisation secret}"
 
+          export NEXT_PUBLIC_APP_NAME="${GITHUB_REPOSITORY#*/}"
           vercel build --prod --token "$VERCEL_TOKEN"
 
       - name: Deploy

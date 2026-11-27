@@ -4,7 +4,7 @@ A small Next.js starter with no backend: app router, TypeScript, Tailwind, and a
 
 ## First steps after generating
 
-1. Confirm the app name. It comes from `NEXT_PUBLIC_APP_NAME`, or from the Vercel production domain with the `jdnhlf-` prefix and `.vercel.app` suffix removed, so the default is usually right already.
+1. Confirm the app name. The deploy workflow sets `NEXT_PUBLIC_APP_NAME` from the repository name, so the default is usually right already.
 2. Replace `public/icons/icon-192.png` and `public/icons/icon-512.png`.
 3. Rewrite the opening paragraph above.
 
@@ -32,4 +32,4 @@ The app ships a web app manifest at `/manifest.webmanifest` and a service worker
 
 ## Deployment model
 
-Every push to `main`, and any manual run of the Deploy workflow, links the Vercel project named `jdnhlf-<repo name>`, pulls the production environment, builds with `vercel build --prod` and ships with `vercel deploy --prebuilt --prod`. The only secret is `VERCEL_TOKEN`; set its repository access to all repositories. The deploy step hides `.git` for the duration of the upload because Hobby deployments carrying a commit author other than the account owner are blocked with `TEAM_ACCESS_REQUIRED`. Whether a project created by the first `vercel link` picks the Next.js framework preset has not been verified, so check the project settings if the first deploy fails. The app name comes from `NEXT_PUBLIC_APP_NAME` and otherwise from the Vercel production domain with the `jdnhlf-` prefix stripped.
+Every push to `main`, and any manual run of the Deploy workflow, links the Vercel project named `jdnhlf-<repo name>`, pulls the production environment, builds with `vercel build --prod` and ships with `vercel deploy --prebuilt --prod`. The only secret is `VERCEL_TOKEN`; set its repository access to all repositories. The deploy step hides `.git` for the duration of the upload because Hobby deployments carrying a commit author other than the account owner are blocked with `TEAM_ACCESS_REQUIRED`. Whether a project created by the first `vercel link` picks the Next.js framework preset has not been verified, so check the project settings if the first deploy fails. The app name comes from `NEXT_PUBLIC_APP_NAME`, which the build step sets from the repository name.
