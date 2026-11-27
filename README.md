@@ -20,6 +20,10 @@ Use `pnpm build` for a production build and `pnpm lint` for ESLint. Node and pnp
 
 The count is stored under the `counter` key in IndexedDB. The component renders a loading state on the server and during the first client render, then loads the stored value in `useEffect`; the server HTML and the first client render therefore agree and hydration does not mismatch. If IndexedDB is unavailable, for example in some private or embedded browsers, storage falls back to an in-memory map for the life of the page and the UI says so. Nothing is sent to a server, so clearing site data deletes the count; Export JSON is the only backup.
 
+## Install as an app
+
+The app ships a web app manifest at `/manifest.webmanifest` and a service worker at `/sw.js`, so a browser can install it as a standalone app. The worker caches the app shell and its assets, which keeps the counter working offline: the page loads from the cache and the count is read from and written to IndexedDB as usual. The data itself already lives in IndexedDB, so clearing site data removes both the stored count and the cached shell. The worker only registers in a production build.
+
 ## Deployment model
 
 Every push to `main`, and any manual run of the Deploy workflow, links the Vercel project named `jdnhlf-<repo name>`, pulls the production environment, builds with `vercel build --prod` and ships with `vercel deploy --prebuilt --prod`. The only secret is `VERCEL_TOKEN`; set its repository access to all repositories. The deploy step hides `.git` for the duration of the upload because Hobby deployments carrying a commit author other than the account owner are blocked with `TEAM_ACCESS_REQUIRED`. Whether a project created by the first `vercel link` picks the Next.js framework preset has not been verified, so check the project settings if the first deploy fails.
