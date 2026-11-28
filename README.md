@@ -13,7 +13,7 @@ A small Next.js starter with no backend: app router, TypeScript, Tailwind, and a
 - `src/lib/storage.ts` wraps `idb-keyval` with typed `load` and `save` helpers, an in-memory fallback and an IndexedDB availability probe.
 - `src/components/counter.tsx` reads the stored count after mount, writes on change, and exports and imports the value as JSON.
 - `src/app/page.tsx` is the single page and states that the data is device-bound.
-- `.github/workflows/deploy.yml` deploys every push to `main` to Vercel.
+- `.github/workflows/deploy.yml` runs the checks on pull requests and deploys every push to `main` to Vercel.
 
 ## Local setup
 
@@ -34,4 +34,4 @@ The app ships a web app manifest at `/manifest.webmanifest` and a service worker
 
 ## Deployment model
 
-A test job runs the Vitest unit suite with `pnpm test:unit` and a chromium-only Playwright suite against a production build, and it gates the deploy. Every push to `main`, and any manual run of the Deploy workflow, links the Vercel project named `jdnhlf-<repo name>`, pulls the production environment, builds with `vercel build --prod` and ships with `vercel deploy --prebuilt --prod`. The only secret is `VERCEL_TOKEN`; set its repository access to all repositories. The deploy step hides `.git` for the duration of the upload because Hobby deployments carrying a commit author other than the account owner are blocked with `TEAM_ACCESS_REQUIRED`. Whether a project created by the first `vercel link` picks the Next.js framework preset has not been verified, so check the project settings if the first deploy fails. The app name comes from `NEXT_PUBLIC_APP_NAME`, which the build step sets from the repository name.
+The `Format`, `Lint`, `Unit tests` and `End-to-end tests` jobs run on pull requests and gate the deploy; the end-to-end job runs a chromium-only Playwright suite against a production build. Every push to `main`, and any manual run of the `CI` workflow, links the Vercel project named `jdnhlf-<repo name>`, pulls the production environment, builds with `vercel build --prod` and ships with `vercel deploy --prebuilt --prod`. The only secret is `VERCEL_TOKEN`; set its repository access to all repositories. The deploy step hides `.git` for the duration of the upload because Hobby deployments carrying a commit author other than the account owner are blocked with `TEAM_ACCESS_REQUIRED`. Whether a project created by the first `vercel link` picks the Next.js framework preset has not been verified, so check the project settings if the first deploy fails. The app name comes from `NEXT_PUBLIC_APP_NAME`, which the build step sets from the repository name.
