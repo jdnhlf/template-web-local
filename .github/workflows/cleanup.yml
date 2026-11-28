@@ -1,0 +1,40 @@
+name: Cleanup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    name: Remove stray Supabase env vars from this Vercel project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete stray keys
+        shell: bash
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          : "${VERCEL_TOKEN:?Add the VERCEL_TOKEN organisation secret}"
+
+          project="jdnhlf-${GITHUB_REPOSITORY#*/}"
+          api="https://api.vercel.com"
+
+          curl --fail-with-body -sS \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "$api/v10/projects/$project/env" > /tmp/env.json
+
+          jq -r '.envs[] | "\(.id) \(.key)"' /tmp/env.json
+
+          for key in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY; do
+            id=$(jq -r --arg key "$key" 'first(.envs[] | select(.key == $key) | .id) // empty' /tmp/env.json)
+            if [ -n "$id" ]; then
+              curl --fail-with-body -sS -X DELETE \
+                -H "Authorization: Bearer $VERCEL_TOKEN" \
+                "$api/v9/projects/$project/env/$id" > /dev/null
+              echo "Deleted $key."
+            fi
+          done
