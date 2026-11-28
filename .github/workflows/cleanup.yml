@@ -29,7 +29,7 @@ jobs:
 
           jq -r '.envs[] | "\(.id) \(.key)"' /tmp/env.json
 
-          for key in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY; do
+          for key in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY NEXT_PUBLIC_APP_NAME; do
             id=$(jq -r --arg key "$key" 'first(.envs[] | select(.key == $key) | .id) // empty' /tmp/env.json)
             if [ -n "$id" ]; then
               curl --fail-with-body -sS -X DELETE \
