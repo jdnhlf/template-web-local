@@ -9,6 +9,12 @@ Next.js app router with no backend. All state lives in IndexedDB in the visitor'
 - Quota pressure, install prompts and iOS storage eviction cannot be exercised in CI. State them as unverified rather than simulating them.
 - Do not mock your own modules. Stub only boundaries outside your control, such as a third-party HTTP call.
 
+## UI
+
+- Components live in `src/components/ui` and come from shadcn/ui. Add one with `pnpm exec shadcn add <name>`; the CLI version is pinned in `package.json`.
+- Those files export several components each, which is the one exception to the one-export rule. Editing them is fine, but re-running `add` overwrites the file.
+- Design tokens are CSS variables in `src/app/globals.css`. Dark mode follows `prefers-color-scheme`; there is no class toggle.
+
 ## Commands
 
 - `pnpm format` and `pnpm format:check`
