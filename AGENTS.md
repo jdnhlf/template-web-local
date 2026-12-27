@@ -9,6 +9,12 @@ Next.js app router with no backend. All state lives in IndexedDB in the visitor'
 - Quota pressure, install prompts and iOS storage eviction cannot be exercised in CI. State them as unverified rather than simulating them.
 - Do not mock your own modules. Stub only boundaries outside your control, such as a third-party HTTP call.
 
+## Acceptance
+
+- Walk local steps with `pnpm build` then `pnpm start` on `http://127.0.0.1:3000`; each step's state lives in IndexedDB in its own browser context.
+- User-visible flow changes are covered by extending Playwright (`e2e/`); note those steps as covered by the spec and walk only what it cannot cover.
+- Items Testing lists as not exercisable in CI stay `unverified` in a local walk too.
+
 ## UI
 
 - Components live in `src/components/ui` and come from shadcn/ui. Add one with `pnpm exec shadcn add <name>`; the CLI version is pinned in `package.json`.
